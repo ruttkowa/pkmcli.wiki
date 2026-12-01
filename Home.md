@@ -21,6 +21,12 @@ is [log.md](Wiki-Log).
 | [Manual TUI Verification](Tooling-Manual-Tui-Verification) | Driving the real TUI in tmux; why unit tests miss render bugs. | 2026-12-01 |
 | [Release and Versioning](Tooling-Release-And-Versioning) | CHANGELOG, SemVer pre-1.0, Cut Release workflow, build matrix. | 2026-12-01 |
 
+## TUI
+
+| Article | Summary | Updated |
+|---|---|---|
+| [Viewer Rendering](Tui-Viewer-Rendering) | Glamour into a fixed pane: over-wide rows and the two-background trap. | 2026-12-01 |
+
 ## Vault
 
 | Article | Summary | Updated |
