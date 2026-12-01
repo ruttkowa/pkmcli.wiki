@@ -1,7 +1,7 @@
 <!-- generated from wiki/vault/frontmatter.md by publish-wiki.py; edit the repo copy, not this page -->
 # Frontmatter
 
-- Sources: #12 verification session 2026-07-10; `internal/vault/frontmatter.go`; `internal/vault/vault_test.go`
+- Sources: #12 verification session 2026-07-10; #41 (2026-12-01); `internal/vault/frontmatter.go`; `internal/vault/vault_test.go`
 - Updated: 2026-12-01
 
 Notes are `<ID> <Title>.md` with YAML frontmatter (`id`, `title`, `created`, `updated`, `state`,
@@ -22,6 +22,11 @@ each time).
 
 ## Other facts
 
+- `created`/`updated` without a UTC offset (the documented `2026-06-24T15:30:00` form, also
+  `2026-06-24T15:30`) are rewritten in memory to RFC 3339 in local time before YAML decoding
+  (`withLocalOffsets`); YAML into `time.Time` demands an offset, and such notes used to vanish (#41).
+- `ListAll` skips a file that fails to parse; `NormalizeNotes` returns the error and aborts the
+  whole reconciliation for every file. One malformed note therefore stops adoption of all others.
 - A file without frontmatter parses without error as `State == ""`; such notes are auto-adopted into
   Inbox (#27).
 - `GenerateID()` (`internal/vault/vault.go`) has minute resolution (`YYYYMMDDHHmm`). Anything that
